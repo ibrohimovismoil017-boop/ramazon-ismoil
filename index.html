@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramazon Dasturxon | Iftorlik & Saharlik</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c2c, #2d5a3b);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #c9a959;
+        }
+
+        .logo span {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1e3c2c;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1e3c2c;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #c9a959;
+        }
+
+        .cart-btn {
+            background: #c9a959;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .cart-btn:hover {
+            background: #b8943f;
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1543353071-873f17a7a088?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .ramadan-badge {
+            background: #c9a959;
+            color: #1e3c2c;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            display: inline-block;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        /* Categories */
+        .categories {
+            padding: 4rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: #c9a959;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.2);
+            border-color: #c9a959;
+        }
+
+        .category-card i {
+            font-size: 3rem;
+            color: #c9a959;
+            margin-bottom: 1rem;
+        }
+
+        .category-card h3 {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        /* Food Menu */
+        .menu {
+            padding: 4rem 5%;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .food-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .food-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .food-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .food-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+
+        .food-card:hover .food-image img {
+            transform: scale(1.1);
+        }
+
+        .food-info {
+            padding: 1.5rem;
+        }
+
+        .food-info h3 {
+            color: #1e3c2c;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .food-info p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price span {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #c9a959;
+        }
+
+        .add-to-cart {
+            background: #1e3c2c;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #2d5a3b;
+        }
+
+        /* Special Iftar Package */
+        .special {
+            padding: 4rem 5%;
+            background: linear-gradient(135deg, #2d5a3b, #1e3c2c);
+        }
+
+        .special-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .special-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 2px solid #c9a959;
+        }
+
+        .special-card i {
+            font-size: 3rem;
+            color: #c9a959;
+            margin-bottom: 1rem;
+        }
+
+        .special-card h3 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .special-card ul {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .special-card li {
+            color: rgba(255,255,255,0.8);
+            margin: 0.5rem 0;
+        }
+
+        .special-price {
+            font-size: 2rem;
+            color: #c9a959;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .order-btn {
+            background: #c9a959;
+            color: #1e3c2c;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            font-size: 1.1rem;
+        }
+
+        .order-btn:hover {
+            background: #b8943f;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a2e22;
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: #c9a959;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p {
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            background: rgba(255,255,255,0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #c9a959;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.8;
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 1s ease;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i>🌙</i>
+            <span>Ramazon Dasturxon</span>
+        </div>
+        <div class="nav-links">
+            <a href="#home">Bosh sahifa</a>
+            <a href="#menu">Menu</a>
+            <a href="#iftorlik">Iftorlik</a>
+            <a href="#saharlik">Saharlik</a>
+            <a href="#special">Maxsus taklif</a>
+            <button class="cart-btn" onclick="alert('Savat ochildi')">
+                🛒 Savat (0)
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content fade-in">
+            <div class="ramadan-badge">Ramazon Muborak! 🌙</div>
+            <h1>Iftorlik va Saharlik <br>Bir marta bosish bilan</h1>
+            <p>Eng mazali taomlar, eng tez yetkazib berish xizmati</p>
+            <button class="cart-btn" style="font-size: 1.2rem; padding: 1rem 3rem;" onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})">
+                Buyurtma berish
+            </button>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <h2 class="section-title">Kategoriyalar</h2>
+        <div class="category-grid">
+            <div class="category-card fade-in">
+                <i>🍽️</i>
+                <h3>Iftorlik</h3>
+            </div>
+            <div class="category-card fade-in">
+                <i>🌅</i>
+                <h3>Saharlik</h3>
+            </div>
+            <div class="category-card fade-in">
+                <i>🥘</i>
+                <h3>Milliy taomlar</h3>
+            </div>
+            <div class="category-card fade-in">
+                <i>🥗</i>
+                <h3>Salatlar</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Menu -->
+    <section id="menu" class="menu">
+        <h2 class="section-title">Mashhur Taomlar</h2>
+        <div class="menu-grid">
+            <!-- Food Item 1 -->
+            <div class="food-card fade-in">
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Osh">
+                </div>
+                <div class="food-info">
+                    <h3>Osh (Palov)</h3>
+                    <p>An'anaviy o'zbek oshi, qo'zi go'shti bilan</p>
+                    <div class="price">
+                        <span>45,000 so'm</span>
+                        <button class="add-to-cart" onclick="alert('Buyurtma qabul qilindi')">+ Qo'shish</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Food Item 2 -->
+            <div class="food-card fade-in">
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1628294895950-9805252327bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Somsa">
+                </div>
+                <div class="food-info">
+                    <h3>Somsa</h3>
+                    <p>Go'shtli, qatiqli va ko'katli (6 dona)</p>
+                    <div class="price">
+                        <span>30,000 so'm</span>
+                        <button class="add-to-cart" onclick="alert('Buyurtma qabul qilindi')">+ Qo'shish</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Food Item 3 -->
+            <div class="food-card fade-in">
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Shurva">
+                </div>
+                <div class="food-info">
+                    <h3>Shurva</h3>
+                    <p>Issiq sho'rva, mol go'shti bilan</p>
+                    <div class="price">
+                        <span>25,000 so'm</span>
+                        <button class="add-to-cart" onclick="alert('Buyurtma qabul qilindi')">+ Qo'shish</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Food Item 4 -->
+            <div class="food-card fade-in">
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Salat">
+                </div>
+                <div class="food-info">
+                    <h3>Yozgi salat</h3>
+                    <p>Fresh sabzavotlar va ko'katlar</p>
+                    <div class="price">
+                        <span>15,000 so'm</span>
+                        <button class="add-to-cart" onclick="alert('Buyurtma qabul qilindi')">+ Qo'shish</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Iftar Packages -->
+    <section id="special" class="special">
+        <h2 class="section-title">Maxsus Iftorlik Paketlar</h2>
+        <div class="special-grid">
+            <div class="special-card fade-in">
+                <i>👨‍👩‍👧‍👦</i>
+                <h3>Oilaviy Iftor</h3>
+                <ul>
+                    <li>✓ Katta lagan osh (6 kishilik)</li>
+                    <li>✓ 12 dona somsa</li>
+                    <li>✓ 2 xil salat</li>
+                    <li>✓ 2L kompot</li>
+                    <li>✓ Meva</li>
+                </ul>
+                <div class="special-price">150,000 so'm</div>
+                <button class="order-btn" onclick="alert('Buyurtma qabul qilindi')">Buyurtma berish</button>
+            </div>
+
+            <div class="special-card fade-in">
+                <i>🤝</i>
+                <h3>Mehmonlar uchun</h3>
+                <ul>
+                    <li>✓ Katta lagan osh (10 kishilik)</li>
+                    <li>✓ 20 dona somsa</li>
+                    <li>✓ 3 xil salat</li>
+                    <li>✓ 3L kompot</li>
+                    <li>✓ Meva va shirinliklar</li>
+                </ul>
+                <div class="special-price">250,000 so'm</div>
+                <button class="order-btn" onclick="alert('Buyurtma qabul qilindi')">Buyurtma berish</button>
+            </div>
+
+            <div class="special-card fade-in">
+                <i>🌙</i>
+                <h3>Saharlik Set</h3>
+                <ul>
+                    <li>✓ Non va qatlama</li>
+                    <li>✓ Pishloq va qaymoq</li>
+                    <li>✓ 6 dona tuxum</li>
+                    <li>✓ Choy va meva</li>
+                    <li>✓ Yogurt</li>
+                </ul>
+                <div class="special-price">80,000 so'm</div>
+                <button class="order-btn" onclick="alert('Buyurtma qabul qilindi')">Buyurtma berish</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Ramazon Dasturxon</h3>
+                <p>Iftorlik va saharlik uchun eng mazali taomlar. Ramazon oyida sizga xizmat qilishdan mamnunmiz!</p>
+                <div class="social-links">
+                    <a href="#"><i>📱</i></a>
+                    <a href="#"><i>📘</i></a>
+                    <a href="#"><i>📷</i></a>
+                    <a href="#"><i>🐦</i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Tez havolalar</h3>
+                <p>📍 Bosh sahifa</p>
+                <p>🍽️ Iftorlik menusi</p>
+                <p>🌅 Saharlik menusi</p>
+                <p>📞 Aloqa</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Aloqa</h3>
+                <p>📞 +998 90 123 45 67</p>
+                <p>📧 info@ramazondasturxon.uz</p>
+                <p>📍 Toshkent sh., Yunusobod t.</p>
+                <p>🕐 24/7 xizmat</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Ish vaqti</h3>
+                <p>Iftorlik: 18:00 - 20:00</p>
+                <p>Saharlik: 03:00 - 05:00</p>
+                <p>Buyurtmalar 24/7 qabul qilinadi</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 Ramazon Dasturxon. Barcha huquqlar himoyalangan.</p>
+            <p style="margin-top: 0.5rem;">🌙 Ramazon muborak! 🌙</p>
+        </div>
+    </footer>
+</body>
+</html>
